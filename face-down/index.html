@@ -11,7 +11,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:#fff;overflow:hidden;overscroll-behavior:none;touch-action:none;
   -webkit-user-select:none;user-select:none}
-body{display:grid;place-items:center}
+body{display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #stage{display:flex;flex-direction:column;align-items:flex-end;transition:opacity .9s ease}
 #view{display:block;background:#fff}
 #cap{margin-top:10px;font-family:"Noto Sans KR",sans-serif;font-size:11px;line-height:1.4;color:#8c8c8c;
@@ -48,9 +48,9 @@ const PHOTOS = [
 // ── 조절값 ──
 const FILL = 30;                      // 완전히 가만히 있을 때 한 장이 다 선명해지는 시간(초)
 const HOLD = 4;                       // 다 선명해진 뒤 다음 사진으로 넘어가기까지의 시간(초). 이때는 움직여도 넘어간다
-const BLUR_BACK = 8;                  // 계속 움직일 때 다시 다 흐려지는 시간(초)
-const STILL_E = 0.35, MOVE_E = 1.2;   // 가만히 / 흐려짐 경계
-const GRACE = 4000;                   // 엎어둔 폰을 들 때 유예(ms)
+const BLUR_BACK = 2.5;                // 움직일 때 다시 다 흐려지는 시간(초)
+const STILL_E = 0.2, MOVE_E = 0.6;    // 이보다 작으면 선명해짐 / 이보다 크면 빠르게 흐려짐 (사이 값은 천천히 흐려짐)
+const GRACE = 1500;                   // 엎어둔 폰을 들 때 유예(ms)
 const MIN_W = 10;                     // 가장 흐릴 때의 가로 픽셀 수
 const MAX_W = 0.9, MAX_H = 0.8;       // 화면 대비 사진 최대 크기(가로, 세로)
 
@@ -159,12 +159,11 @@ addEventListener('mousemove', e => {
 // ── 시작 ──
 async function ask(){
   try {
-    if (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission){
-      if (await DeviceMotionEvent.requestPermission() !== 'granted') return false;
-    }
-    if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission)
-      await DeviceOrientationEvent.requestPermission();
-    return true;
+    const jobs = [];
+    if (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission) jobs.push(DeviceMotionEvent.requestPermission());
+    if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) jobs.push(DeviceOrientationEvent.requestPermission().catch(() => 'granted'));
+    const res = await Promise.all(jobs);
+    return res.length === 0 || res[0] === 'granted';
   } catch (_) { return false; }
 }
 const wake = () => { try { navigator.wakeLock.request('screen').catch(() => {}); } catch (_) {} };
@@ -176,7 +175,20 @@ function start(){
 // 센서는 바로 듣기 시작하고, 아이폰처럼 허락이 필요하면 첫 탭에서 묻는다
 const touch = matchMedia('(pointer:coarse)').matches;
 start();
-ask().then(ok => { if (!ok) addEventListener('click', () => { if (!sensors) ask(); }); });
+// 아이폰은 빈 화면 탭을 click으로 보내지 않아서 touchend/pointerup에서 직접 묻는다
+let asking = false;
+function askOnTap(){
+  if (sensors || asking) return;
+  asking = true;
+  ask().then(ok => { asking = false; if (ok) { removeEventListener('touchend', askOnTap); removeEventListener('pointerup', askOnTap); } });
+}
+ask().then(ok => {
+  if (!ok){
+    addEventListener('touchend', askOnTap, { passive: true });
+    addEventListener('pointerup', askOnTap);
+    addEventListener('click', askOnTap);
+  }
+});
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
 // ── 루프 ──
@@ -188,16 +200,17 @@ function loop(now){
   if (running && !switching && (sensors || !touch)){   // 폰인데 센서 값이 아직 없으면 기다림
     if (now < impulseUntil) mode = 'blur';
     else if (now < graceUntil) mode = 'hold';
-    else if (faceDown && energy < MOVE_E * 1.3) mode = 'still';
+    else if (faceDown && energy < MOVE_E) mode = 'still';
     else if (energy < STILL_E) mode = 'still';
-    else if (energy < MOVE_E) mode = 'hold';
+    else if (energy < MOVE_E) mode = 'drift';   // 손에 들고 있는 정도: 천천히 흐려짐
     else mode = 'blur';
   }
-  if (p >= 1){
-    // 다 선명해지면 고정하고, HOLD초 뒤 무조건 다음 사진으로
+  if (mode === 'blur'){ p = Math.max(0, p - dt / BLUR_BACK); h = 0; }          // 크게 움직이면 선명해진 뒤에도 흐려짐
+  else if (mode === 'drift' && p < 1) p = Math.max(0, p - dt / (BLUR_BACK * 4));
+  else if (p >= 1){
+    // 다 선명해지면 HOLD초 뒤 다음 사진으로
     if (!switching && (h += dt) >= HOLD && PHOTOS.length > 1) next();
   } else if (mode === 'still') p = Math.min(1, p + dt / FILL);
-  else if (mode === 'blur') p = Math.max(0, p - dt / BLUR_BACK);
   draw(p);
   if (dbgOn) dbg.textContent = `energy ${energy.toFixed(2)}\nfaceDown ${faceDown}\nsensors ${sensors}\nmode ${mode}\nphoto ${idx + 1}/${PHOTOS.length}\np ${p.toFixed(3)}`;
   requestAnimationFrame(loop);
