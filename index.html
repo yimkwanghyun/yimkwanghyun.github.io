@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kwanghyun Lim</title>
+<meta name="description" content="임광현 / Kwanghyun Lim — 키네틱·인터랙티브 장치로 신체적 노동의 경험과 내면 상태를 물리적으로 드러내는 작가의 포트폴리오.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kwanghyun Lim">
+<meta property="og:description" content="임광현 / Kwanghyun Lim — 작가 포트폴리오">
+<meta property="og:image" content="https://yimkwanghyun.github.io/assets/og.jpg">
+<meta property="og:url" content="https://yimkwanghyun.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="root">
+
+  <div id="introOv">
+    <svg class="intro" viewBox="-5 0 152 120" role="img" aria-label="서류가방이 열리는 장면" style="width:380px;max-width:80vw;height:auto;display:block;overflow:visible">
+      <g id="introG" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="26" y="40" width="90" height="60" rx="6"></rect>
+        <rect x="32" y="46" width="78" height="48" rx="3" stroke-width="1.2" stroke="#999"></rect>
+        <path id="introLid" fill="#fff"></path>
+        <path id="introHandle" d="M60 100 Q60 108 71 108 Q82 108 82 100"></path>
+        <rect id="introL1" x="36" y="92" width="10" height="6" rx="2" stroke-width="2" fill="#fff"></rect>
+        <rect id="introL2" x="96" y="92" width="10" height="6" rx="2" stroke-width="2" fill="#fff"></rect>
+      </g>
+    </svg>
+    <button class="nb" id="skipIntro" aria-label="첫 화면 건너뛰기" style="position:absolute;right:24px;bottom:20px;font-size:13px;color:#555">건너뛰기</button>
+  </div>
+
+  <div class="string" id="vline" aria-hidden="true" style="position:absolute;top:0;bottom:0;left:calc(50% - 40px);width:80px;pointer-events:none;z-index:2">
+    <svg viewBox="0 0 80 1000" preserveAspectRatio="none" style="width:100%;height:100%;display:block;overflow:visible"><path id="vTop" fill="none" stroke="#111" stroke-width="1" vector-effect="non-scaling-stroke"></path><path id="vBot" fill="none" stroke="#111" stroke-width="1" vector-effect="non-scaling-stroke"></path></svg>
+  </div>
+
+  <section class="lp">
+    <nav class="hd" aria-label="주 메뉴">
+      <button class="nb" data-go="work">Work</button>
+      <button class="nb" data-go="ex">Exhibitions</button>
+      <button class="nb" data-go="pj">Projects</button>
+      <button class="snd" id="replay" aria-label="첫 화면 다시 보기" title="첫 화면 다시 보기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"></path><path d="M4 4v4.5h4.5"></path></svg></button>
+      <button class="snd" id="snd" style="margin-left:4px" aria-pressed="true" aria-label="소리 켜짐 (누르면 끔)" title="소리 켜짐 (누르면 끔)">
+        <svg id="sndOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"></path><path d="M15.5 9.2a4 4 0 0 1 0 5.6"></path><path d="M18 6.7a7.5 7.5 0 0 1 0 10.6"></path></svg>
+        <svg id="sndOff" class="off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"></path><path d="M16 9.5l5 5"></path><path d="M21 9.5l-5 5"></path></svg>
+      </button>
+    </nav>
+    <div style="padding:32px 24px 64px;max-width:520px">
+      <div id="aboutLeft" class="off" style="display:flex;flex-direction:column;gap:40px">
+          <div>
+            <h2 style="margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid #ddd; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: #555">PROFILE</h2>
+            <div style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; line-height: 1.6"><span style="color: #555">b. 2002</span><span>임광현 / Kwanghyun Lim</span></div>
+          </div>
+          <div>
+            <h2 style="margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid #ddd; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: #555">EDUCATION</h2>
+            <div style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; line-height: 1.6"><span style="color: #555">2027</span><span>계원예술대학교 순수미술과 졸업</span></div>
+          </div>
+          <div>
+            <h2 style="margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid #ddd; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: #555">GROUP EXHIBITIONS</h2>
+            <div style="display: flex; flex-direction: column; gap: 14px">
+              <div style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; line-height: 1.6"><span style="color: #555">2026</span><span>《들(DEUL)》<br><span style="color: #555; font-size: 14px">계원예술대학교, 의왕</span></span></div>
+              <div style="display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; line-height: 1.6"><span style="color: #555">2026</span><span>《허공을 가로질러 _ 동시대의 궤적들》<br><span style="color: #555; font-size: 14px">Young Artists Team Project, 공간투, 영등포</span></span></div>
+            </div>
+          </div>
+          <div>
+            <h2 style="margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid #ddd; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: #555">CONTACT</h2>
+            <div style="display: grid; grid-template-columns: 72px minmax(0, 1fr); row-gap: 6px; column-gap: 16px; line-height: 1.6">
+              <span style="color: #555">이메일</span><a href="mailto:kwanghyun.lim.tech@gmail.com">kwanghyun.lim.tech@gmail.com</a>
+              <span style="color: #555">유튜브</span><a href="https://www.youtube.com/@kwanghyunlim-tech">@kwanghyunlim-tech</a>
+              <span style="color: #555">인스타그램</span><a href="https://instagram.com/yimkwanghyun">@yimkwanghyun</a>
+            </div>
+          </div>
+      </div>
+      <div id="detail" style="display:flex;flex-direction:column;gap:24px"></div>
+    </div>
+  </section>
+
+  <aside id="note" class="off" aria-live="polite" aria-label="작업 노트">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px">
+      <span style="font-size:11px;color:#555;letter-spacing:.04em">NOTE · 2026.12.09</span>
+      <button class="x" id="closeNote" aria-label="노트 닫고 줄 다시 잇기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <p style="margin:0">요즘 할 것들이 매우 많아지고 있다. 그것들이 나를 바쁘게 움직이게 한다.</p>
+  </aside>
+
+  <div class="hstring" id="hline" aria-hidden="true" style="flex:1 1 100%;height:48px;touch-action:none;position:relative">
+    <svg viewBox="0 0 1000 48" preserveAspectRatio="none" style="width:100%;height:100%;display:block;overflow:visible"><path id="hTop" fill="none" stroke="#111" stroke-width="1" vector-effect="non-scaling-stroke"></path><path id="hBot" fill="none" stroke="#111" stroke-width="1" vector-effect="non-scaling-stroke"></path></svg>
+  </div>
+
+  <section class="rp">
+    <div class="hd2">
+      <button class="nb" data-go="about">임광현</button>
+      <button class="nb" data-go="about">Kwanghyun Lim</button>
+    </div>
+    <div style="padding:32px 24px 96px;display:flex;flex-direction:column;gap:56px">
+      <div id="aboutRight" class="off" style="display:flex;flex-direction:column;gap:28px;max-width:540px">
+          <p style="margin: 0; font-size: 19px; line-height: 1.85; word-break: keep-all">임광현은 효율성이나 수치로 환원할 수 없는 신체적 노동의 경험과 그로 인해 축적된 개인의 내면 상태를, 키네틱·인터랙티브 장치를 통해 물리적으로 드러냅니다.</p>
+          <p style="margin: 0; color: #333; font-size: 15px; line-height: 1.75">Kwanghyun Lim makes visible, through kinetic and interactive devices, the experience of physical labor that cannot be reduced to efficiency or numbers, and the inner states that accumulate from it.</p>
+      </div>
+      <div id="list" style="display:flex;flex-direction:column;gap:56px;max-width:540px"></div>
+    </div>
+  </section>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
