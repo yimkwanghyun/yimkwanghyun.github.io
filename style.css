@@ -33,3 +33,7 @@ button{font:inherit}
 #note{position:fixed;z-index:5;left:50%;transform:translateX(-50%);width:260px;max-width:calc(100vw - 48px);box-sizing:border-box;background:#fff;border:1px solid #111;padding:14px 16px 16px;font-size:13px;line-height:1.7}
 #introOv{position:absolute;z-index:30;top:0;left:0;right:0;height:100vh;background:#fff;display:flex;align-items:center;justify-content:center}
 @media (max-width:991px){.string{display:none}.hstring{display:block}.lp,.rp{height:auto !important;overflow:visible !important}.rp .cap2{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+.blk.c5{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.blk.c5 .cap1{font-size:12px;line-height:1.5}
+.lab{font-size:13px;line-height:1.6}

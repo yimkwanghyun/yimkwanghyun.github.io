@@ -19,8 +19,9 @@
   var vline = $('#vline'), hline = $('#hline');
 
   /* ---------- 화면 그리기 ---------- */
+  var HANG = /^[〈《]/;
   function capGrid(c, mt) {
-    return '<div class="cap2" style="margin-top:' + mt + 'px"><span>' + esc(c[0]) + '</span><span class="gray">' + esc(c[1]) + '</span></div>';
+    return '<div class="cap2" style="margin-top:' + mt + 'px"><span' + (HANG.test(c[0]) ? ' style="text-indent:-.5em"' : '') + '>' + esc(c[0]) + '</span><span class="gray">' + esc(c[1]) + '</span></div>';
   }
   function imgTag(m) {
     if (m.video) return '<video src="' + esc(m.src) + '" poster="' + esc(m.poster || '') + '" autoplay muted loop playsinline preload="metadata" aria-label="' + esc(m.alt) + '" style="width:100%;height:auto;display:block"></video>';
@@ -30,13 +31,13 @@
     return '<img loading="lazy" decoding="async" src="' + esc(m.src) + '" alt="' + esc(m.alt) + '"' + (st ? ' style="' + st + '"' : '') + '>';
   }
   function block(b) {
-    var cls = 'blk' + (b.cols === 2 ? ' c2' : '') + (b.align === 'end' ? ' end' : '');
+    var cls = 'blk' + (b.cols === 2 ? ' c2' : '') + (b.cols === 5 ? ' c5' : '') + (b.align === 'end' ? ' end' : '');
     var inner = b.items.map(function (m) {
       var cap = '';
       if (m.cap) cap = b.cols === 1 ? capGrid(m.cap, 6) : '<div class="cap1">' + esc(m.cap[0]) + '<br><span class="gray">' + esc(m.cap[1]) + '</span></div>';
       return '<div>' + imgTag(m) + cap + '</div>';
     }).join('');
-    return '<div class="' + cls + '">' + inner + '</div>';
+    return (b.label ? '<div class="lab">' + esc(b.label[0]) + ' <span class="gray">' + esc(b.label[1]) + '</span></div>' : '') + '<div class="' + cls + '">' + inner + '</div>' + (b.cap ? capGrid(b.cap, 10) : '');
   }
   function renderList() {
     var el = $('#list');
@@ -56,9 +57,9 @@
     var c = ITEMS[S.id] || ITEMS[FIRST.work];
     $('#detail').innerHTML =
       '<div><h1 style="margin:0;font-size:20px;font-weight:500;line-height:1.4;text-wrap:balance">' + esc(c.title) + '</h1><p style="margin:6px 0 0;font-size:14px;color:#555;text-wrap:pretty">' + esc(c.meta) + '</p></div>' +
-      (c.link ? '<p style="margin:0;font-size:14px"><a href="' + esc(c.link) + '" target="_blank" rel="noopener">작품 열기 ↗</a> <span class="gray">' + esc(c.linkText || '') + '</span></p>' : '') +
+      (c.link ? '<p style="margin:0;font-size:14px"><a href="' + esc(c.link) + '" target="_blank" rel="noopener">' + esc(c.linkLabel || '작품 열기') + ' ↗</a> <span class="gray">' + esc(c.linkText || '') + '</span></p>' : '') +
       (c.work ? '<p style="margin:0;padding-bottom:20px;border-bottom:1px solid #ddd;font-size:13px;line-height:1.7;color:#555;white-space:pre-line;text-wrap:pretty">' + esc(c.work) + '</p>' : '') +
-      '<p style="margin:0;white-space:pre-line;text-wrap:pretty">' + esc(c.ko) + '</p>' +
+      '<p style="margin:0;white-space:pre-line;text-wrap:pretty' + (HANG.test(c.ko) ? ';text-indent:-.5em' : '') + '">' + esc(c.ko) + '</p>' +
       '<p style="margin:0;padding-top:24px;border-top:1px solid #ddd;color:#333;white-space:pre-line;text-wrap:pretty">' + esc(c.en) + '</p>';
   }
 
